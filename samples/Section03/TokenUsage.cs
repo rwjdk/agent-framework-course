@@ -1,7 +1,4 @@
-﻿#pragma warning disable OPENAI001
-using OpenAI.Responses;
-using Microsoft.Extensions.AI;
-using System.ClientModel;
+﻿using System.ClientModel;
 using System.Diagnostics;
 using Microsoft.Agents.AI;
 using OpenAI;
@@ -22,9 +19,9 @@ public static class TokenUsage
             Endpoint = new Uri(endpoint+"/openai/v1")
         });
 
-        await RunByModel(client, "gpt-6-luna");
-        await RunByModel(client, "gpt-6-luna");
-        await RunByModel(client, "gpt-6-luna");
+        await RunByModel(client, "gpt-4.1-nano");
+        await RunByModel(client, "gpt-5-nano");
+        await RunByModel(client, "gpt-5.2");
     }
 
     private static async Task RunByModel(OpenAIClient client, string model)
@@ -33,7 +30,7 @@ public static class TokenUsage
         Console.WriteLine();
 
         //Create Agent
-        ChatClientAgent agent = client.GetResponsesClient().AsIChatClient(model).AsAIAgent();
+        ChatClientAgent agent = client.GetChatClient(model).AsAIAgent();
 
         string? message = "What is the capital of France?";
 

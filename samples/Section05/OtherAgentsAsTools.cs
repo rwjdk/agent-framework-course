@@ -1,6 +1,4 @@
-﻿#pragma warning disable OPENAI001
-using OpenAI.Responses;
-using Microsoft.Agents.AI;
+﻿using Microsoft.Agents.AI;
 using Microsoft.Extensions.AI;
 using OpenAI;
 using OpenAI.Chat;
@@ -22,13 +20,13 @@ public static class OtherAgentsAsTools
         });
 
         ChatClientAgent astronomyAgent = client
-            .GetResponsesClient().AsIChatClient("gpt-6-luna")
+            .GetChatClient("gpt-5.2")
             .AsAIAgent(
                 name: "AstronomyAgent",
                 instructions: "You an expert in Astronomy");
 
         AIAgent agent = client
-            .GetResponsesClient().AsIChatClient("gpt-6-luna")
+            .GetChatClient("gpt-4.1-nano")
             .AsAIAgent(
                 name: "MainAgent",
                 instructions: "Refer all astronomy questions to the 'AstronomyAgent'",

@@ -26,7 +26,7 @@ public static class WebSearch
             .GetResponsesClient()
 #pragma warning restore OPENAI001
             .AsAIAgent(
-                model: "gpt-6-luna",
+                model: "gpt-4.1-nano",
                 tools:
                 [
                     AIFunctionFactory.Create(GetDateTimeUtc),

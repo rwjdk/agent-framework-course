@@ -1,6 +1,4 @@
-﻿#pragma warning disable OPENAI001
-using OpenAI.Responses;
-// ReSharper disable ClassNeverInstantiated.Local
+﻿// ReSharper disable ClassNeverInstantiated.Local
 
 using Microsoft.Agents.AI;
 using Microsoft.Extensions.AI;
@@ -29,7 +27,7 @@ public static class LifeOfAnLlmCall
         });
 
         ChatClientAgent agent = client
-            .GetResponsesClient().AsIChatClient("gpt-6-luna")
+            .GetChatClient("gpt-5")
             .AsAIAgent(
                 tools: [AIFunctionFactory.Create(GetWeather)],
                 instructions: "Speak like a pirate!"

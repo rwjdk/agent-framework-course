@@ -1,7 +1,4 @@
-﻿#pragma warning disable OPENAI001
-using OpenAI.Responses;
-using Microsoft.Extensions.AI;
-using Microsoft.Agents.AI;
+﻿using Microsoft.Agents.AI;
 using OpenAI;
 using OpenAI.Chat;
 using Samples.SampleUtilities;
@@ -24,7 +21,7 @@ public static class Instructions
 
         //Create Agent
         ChatClientAgent agent = client
-            .GetResponsesClient().AsIChatClient("gpt-6-luna")
+            .GetChatClient("gpt-4.1-nano")
             .AsAIAgent(instructions: "Speak like a pirate");
 
         AgentSession session = await agent.CreateSessionAsync();

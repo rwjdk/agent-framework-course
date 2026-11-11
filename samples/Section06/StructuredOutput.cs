@@ -1,7 +1,4 @@
-﻿#pragma warning disable OPENAI001
-using OpenAI.Responses;
-using Microsoft.Extensions.AI;
-// ReSharper disable ClassNeverInstantiated.Local
+﻿// ReSharper disable ClassNeverInstantiated.Local
 
 using Microsoft.Agents.AI;
 using OpenAI;
@@ -23,7 +20,7 @@ public static class StructuredOutput
         });
 
         //Create Agent
-        ChatClientAgent agent = client.GetResponsesClient().AsIChatClient("gpt-6-luna").AsAIAgent(instructions: "You are a Movie Expert");
+        ChatClientAgent agent = client.GetChatClient("gpt-4.1-nano").AsAIAgent(instructions: "You are a Movie Expert");
 
         string question = "List the top 3 best movies according to IMDB";
 

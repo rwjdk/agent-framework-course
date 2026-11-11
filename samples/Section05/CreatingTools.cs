@@ -1,6 +1,4 @@
-﻿#pragma warning disable OPENAI001
-using OpenAI.Responses;
-using Microsoft.Agents.AI;
+﻿using Microsoft.Agents.AI;
 using Microsoft.Extensions.AI;
 using OpenAI;
 using OpenAI.Chat;
@@ -25,7 +23,7 @@ public static class CreatingTools
 
         //Create Agent
         ChatClientAgent agent = client
-            .GetResponsesClient().AsIChatClient("gpt-6-luna")
+            .GetChatClient("gpt-4.1-nano")
             .AsAIAgent(
                 instructions: "You know people and can change colors of the Console ('change_console_color')",
                 tools:

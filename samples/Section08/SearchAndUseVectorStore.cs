@@ -1,6 +1,4 @@
-﻿#pragma warning disable OPENAI001
-using OpenAI.Responses;
-// ReSharper disable ClassNeverInstantiated.Local
+﻿// ReSharper disable ClassNeverInstantiated.Local
 
 using CommunityToolkit.VectorData.SqliteVec;
 using Microsoft.Agents.AI;
@@ -44,7 +42,7 @@ public static class SearchAndUseVectorStore
 
         //Create Agent
         ChatClientAgent agent = client
-            .GetResponsesClient().AsIChatClient("gpt-6-luna")
+            .GetChatClient("gpt-4.1-nano")
             .AsAIAgent(instructions: "You are an expert in the companies Internal Knowledge Base");
 
         AgentSession session = await agent.CreateSessionAsync();

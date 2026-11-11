@@ -1,7 +1,4 @@
-﻿#pragma warning disable OPENAI001
-using OpenAI.Responses;
-using Microsoft.Extensions.AI;
-using Microsoft.Agents.AI;
+﻿using Microsoft.Agents.AI;
 using OpenAI;
 using OpenAI.Chat;
 using Samples.SampleUtilities;
@@ -22,7 +19,7 @@ public static class Chatloop
         });
 
         //Create Agent
-        ChatClientAgent agent = client.GetResponsesClient().AsIChatClient("gpt-6-luna").AsAIAgent();
+        ChatClientAgent agent = client.GetChatClient("gpt-4.1-nano").AsAIAgent();
 
         AgentSession session = await agent.CreateSessionAsync();
 

@@ -24,7 +24,7 @@ public static class CodeInterpreter
         ChatClientAgent agent = client
             .GetResponsesClient()
             .AsAIAgent(
-                model: "gpt-6-luna",
+                model: "gpt-5-nano",
                 tools:
                 [
                     new HostedCodeInterpreterTool()
