@@ -1,4 +1,7 @@
-﻿using Microsoft.Agents.AI;
+﻿#pragma warning disable OPENAI001
+using OpenAI.Responses;
+using Microsoft.Extensions.AI;
+using Microsoft.Agents.AI;
 using OpenAI;
 using OpenAI.Chat;
 using Samples.SampleUtilities;
@@ -18,7 +21,7 @@ public static class NormalVsStreamingResponse
         });
 
         //Create Agent
-        ChatClientAgent agent = client.GetChatClient("gpt-4.1-nano").AsAIAgent();
+        ChatClientAgent agent = client.GetResponsesClient().AsIChatClient("gpt-6-luna").AsAIAgent();
 
         Output.Title("Normal Call");
         AgentResponse response = await agent.RunAsync("What is the Capital of France?");

@@ -1,4 +1,6 @@
-﻿using Microsoft.Agents.AI;
+﻿#pragma warning disable OPENAI001
+using OpenAI.Responses;
+using Microsoft.Agents.AI;
 using Microsoft.Extensions.AI;
 using OpenAI.Chat;
 using Samples.SampleUtilities;
@@ -23,7 +25,7 @@ public static class ToolCallingMiddleware
 
         //Create Agent
         AIAgent agent = client
-            .GetChatClient("gpt-4.1-nano")
+            .GetResponsesClient().AsIChatClient("gpt-6-luna")
             .AsAIAgent(
                 instructions: "You know people and can change colors of the Console ('change_console_color')",
                 tools:

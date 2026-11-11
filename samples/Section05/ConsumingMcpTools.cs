@@ -1,4 +1,6 @@
-﻿using Microsoft.Agents.AI;
+﻿#pragma warning disable OPENAI001
+using OpenAI.Responses;
+using Microsoft.Agents.AI;
 using Microsoft.Extensions.AI;
 using ModelContextProtocol.Client;
 using OpenAI;
@@ -29,7 +31,7 @@ public static class ConsumingMcpTools
 
         //Create Agent
         ChatClientAgent agent = client
-            .GetChatClient("gpt-4.1-nano")
+            .GetResponsesClient().AsIChatClient("gpt-6-luna")
             .AsAIAgent(
                 instructions: "You are an Expert in the C# version of Microsoft Agent Framework " +
                               "(use tools to find your knowledge) " +

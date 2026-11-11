@@ -1,4 +1,7 @@
-﻿// ReSharper disable ClassNeverInstantiated.Local
+﻿#pragma warning disable OPENAI001
+using OpenAI.Responses;
+using Microsoft.Extensions.AI;
+// ReSharper disable ClassNeverInstantiated.Local
 
 using Microsoft.Agents.AI;
 using OpenAI;
@@ -22,7 +25,7 @@ public static class StructuredOutputInstructions
 
         //Create Agent
         ChatClientAgent agent = client
-            .GetChatClient("gpt-4.1")
+            .GetResponsesClient().AsIChatClient("gpt-6-luna")
             .AsAIAgent(instructions:
                 "You are good at extracting data from text. Extract name, country and city from the given text" +
                 "");
